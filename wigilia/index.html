@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 Wigilia 2026 – kto co przygotowuje</title>
+<meta name="description" content="Kliknij, żeby zobaczyć, kto przygotowuje jakie potrawy i zadania na Wigilię.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 Wigilia 2026 – kto co przygotowuje">
+<meta property="og:description" content="Kliknij tutaj, żeby zobaczyć listę potraw i zadań 🍲">
+<meta property="og:image" content="https://hbieniecka-ctrl.github.io/losowanie/wigilia/podglad.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f2a1f;--card:#fffaf0;--ink:#2b2b2b;--gold:#f2c14e;--red:#c8363b;--green:#1f6b45;--muted:#7d8b84}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff7e8;
+  background:radial-gradient(circle at 20% 0%,#24543f 0,var(--bg) 60%) fixed}
+main{max-width:980px;margin:0 auto;padding:26px 16px 60px}
+header{text-align:center;margin-bottom:18px}
+h1{font-family:'Mountains of Christmas',cursive;color:var(--gold);font-size:46px;margin:4px 0;text-shadow:0 3px 0 #0006}
+.sub{color:#cfe0d6;margin:0;font-size:17px}
+.badge{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:#ffffff1c;font-weight:700;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 10px 28px #0006;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--c)}
+.who{font-family:'Mountains of Christmas',cursive;font-size:36px;margin:4px 0 6px;color:var(--c)}
+.sec{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:8px;font-family:Caveat,cursive;font-size:27px;line-height:1.15;padding:4px 0;border-bottom:1px dashed #e4d9c3}
+li .txt{flex:1;word-break:break-word}
+li.done .txt{text-decoration:line-through;color:#9aa59f}
+li .ico{font-size:18px;width:22px;text-align:center;flex:none}
+.empty{font-family:Caveat,cursive;font-size:22px;color:#b5ada0;padding:4px 0}
+.x,.tick{border:0;background:none;cursor:pointer;font-size:18px;padding:2px 4px;color:#b33}
+.tick{color:var(--green)}
+.add{display:flex;gap:6px;margin-top:8px}
+.add input{flex:1;min-width:0;border:2px solid #e4d9c3;border-radius:12px;padding:8px 10px;font-family:Caveat,cursive;font-size:24px;background:#fff}
+.add button{border:0;border-radius:12px;background:var(--c);color:#fff;font-weight:800;font-size:20px;width:44px;cursor:pointer}
+.status{text-align:center;color:#cfe0d6;font-size:14px;min-height:1.2em;margin-top:14px}
+.hide{display:none!important}
+.upd{text-align:center;color:#cfe0d6;font-size:14px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🎄 Wigilia 2026 🎄</h1>
+    <p class="sub">Kto co przygotowuje – 24 grudnia</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <p class="upd" id="upd"></p>
+</main>
+<script>
+/* ===== LISTA – edytuje Claude na prośbę Hani ===== */
+const DANE = {
+  "aktualizacja": "1.12.2026",
+  "osoby": [
+    {"imie": "Małgorzata",    "kolor": "#c8363b", "potrawy": [], "zadania": []},
+    {"imie": "Alina",         "kolor": "#1f6b45", "potrawy": [], "zadania": []},
+    {"imie": "Ewa",           "kolor": "#2e6fb7", "potrawy": [], "zadania": []},
+    {"imie": "Hania i Marta", "kolor": "#b7851f", "potrawy": [], "zadania": []}
+  ]
+};
+/* ===== koniec listy ===== */
+(function(){
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  var g=document.getElementById('grid');
+  DANE.osoby.forEach(function(p){
+    var c=el('section','card');c.style.setProperty('--c',p.kolor);
+    c.appendChild(el('div','who',p.imie));
+    [['potrawy','🍲 Potrawy','🍽️'],['zadania','✅ Zadania','•']].forEach(function(s){
+      c.appendChild(el('div','sec',s[1]));
+      var ul=el('ul');
+      if(!p[s[0]].length)ul.appendChild(el('div','empty','jeszcze nic'));
+      p[s[0]].forEach(function(it){
+        var txt=typeof it==='string'?it:it.t, done=typeof it==='object'&&it.gotowe;
+        var li=el('li',done?'done':'');
+        li.appendChild(el('span','ico',done?'✔️':s[2]));
+        li.appendChild(el('span','txt',txt));
+        ul.appendChild(li);
+      });
+      c.appendChild(ul);
+    });
+    g.appendChild(c);
+  });
+  document.getElementById('upd').textContent='Ostatnia aktualizacja: '+DANE.aktualizacja;
+})();
+</script>
+</body>
+</html>
